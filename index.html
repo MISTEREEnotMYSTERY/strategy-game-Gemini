@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Skyvale — Fantasy Base Builder (Prototype)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-card">
+      <div class="loader-emblem">🏰</div>
+      <h1>Skyvale</h1>
+      <p>Building your fantasy realm...</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Canvas Container -->
+  <div id="game-container"></div>
+
+  <!-- HUD Overlay -->
+  <div id="hud">
+    <!-- Top Bar: Resources & Clock -->
+    <header class="top-bar">
+      <div class="resource-strip">
+        <div class="res-pill" title="Wood (Placeholder)">
+          <span class="res-icon">🪵</span>
+          <span class="res-val">1,250</span>
+        </div>
+        <div class="res-pill" title="Stone (Placeholder)">
+          <span class="res-icon">🪨</span>
+          <span class="res-val">840</span>
+        </div>
+        <div class="res-pill" title="Gold (Placeholder)">
+          <span class="res-icon">🪙</span>
+          <span class="res-val">520</span>
+        </div>
+        <div class="res-pill" title="Aether Crystals (Placeholder)">
+          <span class="res-icon">💎</span>
+          <span class="res-val">45</span>
+        </div>
+        <div class="res-pill" title="Villagers (Placeholder)">
+          <span class="res-icon">🧑‍🤝‍🧑</span>
+          <span class="res-val">12 / 20</span>
+        </div>
+      </div>
+
+      <div class="top-right-group">
+        <div class="clock-pill" id="game-clock">
+          <span class="clock-icon">☀️</span>
+          <span>Day 1 • 09:30</span>
+        </div>
+        <button class="icon-btn" id="settings-btn" aria-label="Settings" title="Settings">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- Side Menu: Buildings -->
+    <aside class="side-menu" id="side-menu">
+      <div class="side-header">
+        <span>Build</span>
+        <button class="collapse-btn" id="collapse-menu-btn" title="Toggle Menu">◀</button>
+      </div>
+      <div class="building-list">
+        <button class="build-card active" data-building="Keep">
+          <span class="b-icon">🏰</span>
+          <span class="b-name">Keep</span>
+        </button>
+        <button class="build-card" data-building="Cottage">
+          <span class="b-icon">🏡</span>
+          <span class="b-name">Cottage</span>
+        </button>
+        <button class="build-card" data-building="Lumber Mill">
+          <span class="b-icon">🪓</span>
+          <span class="b-name">Mill</span>
+        </button>
+        <button class="build-card" data-building="Quarry">
+          <span class="b-icon">⛏️</span>
+          <span class="b-name">Quarry</span>
+        </button>
+        <button class="build-card" data-building="Watchtower">
+          <span class="b-icon">🗼</span>
+          <span class="b-name">Tower</span>
+        </button>
+        <button class="build-card" data-building="Garden">
+          <span class="b-icon">🌳</span>
+          <span class="b-name">Garden</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Bottom Right Camera Controls -->
+    <div class="camera-controls">
+      <button class="cam-btn" id="zoom-in-btn" title="Zoom In">+</button>
+      <button class="cam-btn" id="zoom-out-btn" title="Zoom Out">−</button>
+      <button class="cam-btn" id="reset-cam-btn" title="Center on Base">🎯</button>
+    </div>
+
+    <!-- Subtle Hint Toast -->
+    <div class="hint-toast" id="hint-toast">
+      Drag or use WASD / Arrow keys to pan • Scroll or pinch to zoom
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="icon-btn" id="close-settings-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="toggle-row">
+          <span>Soft Shadows</span>
+          <input type="checkbox" id="toggle-shadows" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Floating Clouds</span>
+          <input type="checkbox" id="toggle-clouds" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Show Controls Hint</span>
+          <input type="checkbox" id="toggle-hint" checked />
+        </label>
+        <button class="primary-btn" id="modal-reset-cam">Reset Camera to Keep</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
